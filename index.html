@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
   <title>Wycena iPhone — Skup</title>
   <style>
     :root {
@@ -16,14 +17,13 @@
       --border: #243247;
       --success: #10b981;
       --danger: #f87171;
-      --warning: #f59e0b;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
       margin: 0;
       background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
       color: var(--text);
-      padding: 28px 16px;
+      padding: 24px 14px;
       line-height: 1.5;
     }
     .container {
@@ -32,7 +32,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 28px 24px;
+      padding: 26px 20px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
     .top {
@@ -61,9 +61,6 @@
       font-weight: 700;
       margin: 22px 0 12px;
       color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
@@ -76,7 +73,7 @@
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
       transition: border-color 0.15s ease;
     }
     select:focus, input:focus, textarea:focus {
@@ -101,6 +98,39 @@
     }
     .choice-card strong { display: block; font-size: 14px; }
     .choice-card span { display: block; font-size: 12px; color: var(--muted); }
+    .checks-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .checks-list { grid-template-columns: 1fr; } }
+    .question-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+    }
+    .question-label {
+      display: block;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .yn-group { display: flex; gap: 8px; }
+    .yn-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-size: 14px;
+    }
     .contact-choice { display: flex; gap: 12px; flex-wrap: wrap; }
     .radio-pill {
       display: flex; align-items: center; gap: 8px; padding: 10px 14px;
@@ -137,14 +167,14 @@
     .status-msg.err { color: var(--danger); }
     .hidden { display: none; }
 
-    /* Modal potwierdzenia danych */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.hidden { display: none; }
     .modal {
-      width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--border);
+      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
     }
     .modal h2 { margin: 0 0 8px; font-size: 20px; }
@@ -159,7 +189,7 @@
     <div class="top">
       <div>
         <h1>Wycena iPhone’a</h1>
-        <p class="subtitle">Wybierz model, wygląd oraz sposób wysyłki, aby złożyć zgłoszenie.</p>
+        <p class="subtitle">Wybierz model, parametry, stan oraz sposób wysyłki, aby złożyć zgłoszenie.</p>
       </div>
       <span class="badge">Skup online</span>
     </div>
@@ -177,6 +207,33 @@
           <select id="model" name="Model"></select>
         </div>
 
+        <div>
+          <label class="field" for="color">Kolor</label>
+          <select id="color" name="Kolor">
+            <option value="Czarny">Czarny</option>
+            <option value="Biały">Biały</option>
+            <option value="Niebieski">Niebieski</option>
+            <option value="Zielony">Zielony</option>
+            <option value="Czerwony">Czerwony</option>
+            <option value="Fioletowy">Fioletowy</option>
+            <option value="Złoty">Złoty</option>
+            <option value="Srebrny">Srebrny</option>
+            <option value="Tytanowy">Tytanowy</option>
+            <option value="Różowy">Różowy</option>
+            <option value="Inny">Inny</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field" for="storage">Pamięć</label>
+          <select id="storage" name="Pamięć">
+            <option value="64 GB">64 GB</option>
+            <option value="128 GB" selected>128 GB</option>
+            <option value="256 GB">256 GB</option>
+            <option value="512 GB">512 GB</option>
+          </select>
+        </div>
+
         <div class="full">
           <label class="field" for="looks">Jak wygląda telefon?</label>
           <select id="looks" name="Wygląd">
@@ -186,6 +243,49 @@
             <option value="zadowalajacy">Zadowalający</option>
             <option value="uszkodzony">Uszkodzony</option>
           </select>
+        </div>
+      </div>
+
+      <div class="section-title">Stan techniczny (Tak / Nie)</div>
+      <div class="checks-list">
+        <div class="question-box">
+          <span class="question-label">Czy aparaty działają?</span>
+          <div class="yn-group">
+            <label class="yn-pill"><input type="radio" name="camerasOk" value="Tak" checked /><span>Tak</span></label>
+            <label class="yn-pill"><input type="radio" name="camerasOk" value="Nie" /><span>Nie</span></label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <span class="question-label">Czy Face ID działa?</span>
+          <div class="yn-group">
+            <label class="yn-pill"><input type="radio" name="faceIdOk" value="Tak" checked /><span>Tak</span></label>
+            <label class="yn-pill"><input type="radio" name="faceIdOk" value="Nie" /><span>Nie</span></label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <span class="question-label">Czy telefon był po zalaniu?</span>
+          <div class="yn-group">
+            <label class="yn-pill"><input type="radio" name="waterDamage" value="Tak" /><span>Tak</span></label>
+            <label class="yn-pill"><input type="radio" name="waterDamage" value="Nie" checked /><span>Nie</span></label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <span class="question-label">Czy telefon jest zabrudzony?</span>
+          <div class="yn-group">
+            <label class="yn-pill"><input type="radio" name="isDirty" value="Tak" /><span>Tak</span></label>
+            <label class="yn-pill"><input type="radio" name="isDirty" value="Nie" checked /><span>Nie</span></label>
+          </div>
+        </div>
+
+        <div class="question-box full">
+          <span class="question-label">Czy telefon jest w 100% sprawny?</span>
+          <div class="yn-group">
+            <label class="yn-pill"><input type="radio" name="fullyWorking" value="Tak" checked /><span>Tak</span></label>
+            <label class="yn-pill"><input type="radio" name="fullyWorking" value="Nie" /><span>Nie</span></label>
+          </div>
         </div>
       </div>
 
@@ -237,23 +337,23 @@
       <div class="grid">
         <div>
           <label class="field" for="firstName">Imię *</label>
-          <input id="firstName" type="text" placeholder="np. Jan" />
+          <input id="firstName" type="text" autocomplete="given-name" placeholder="np. Jan" />
         </div>
         <div>
           <label class="field" for="lastName">Nazwisko *</label>
-          <input id="lastName" type="text" placeholder="np. Kowalski" />
+          <input id="lastName" type="text" autocomplete="family-name" placeholder="np. Kowalski" />
         </div>
         <div>
           <label class="field" for="phone">Numer telefonu *</label>
-          <input id="phone" name="Telefon" type="tel" placeholder="np. 600 123 456" />
+          <input id="phone" name="Telefon" type="tel" autocomplete="tel" placeholder="np. 600 123 456" />
         </div>
         <div>
           <label class="field" for="email">Adres e-mail *</label>
-          <input id="email" name="E-mail klienta" type="email" placeholder="np. jan@przyklad.pl" />
+          <input id="email" name="E-mail klienta" type="email" autocomplete="email" placeholder="np. jan@przyklad.pl" />
         </div>
         <div class="full">
           <label class="field" for="address">Adres zamieszkania / wysyłki *</label>
-          <input id="address" type="text" placeholder="np. ul. Długa 12/4, 34-400 Nowy Targ" />
+          <input id="address" type="text" autocomplete="street-address" placeholder="np. ul. Długa 12/4, 34-400 Nowy Targ" />
         </div>
 
         <div class="full">
@@ -296,7 +396,6 @@
     </form>
   </div>
 
-  <!-- Modal potwierdzenia danych przed wysłaniem -->
   <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <h2 id="modalTitle">Potwierdź dane przed wysłaniem</h2>
@@ -339,6 +438,13 @@
       'iPhone 16 Pro Max': 1150
     };
 
+    const STORAGE_ADD = {
+      '64 GB': 0,
+      '128 GB': 0,
+      '256 GB': 50,
+      '512 GB': 100
+    };
+
     const LOOKS_ADD = { nowy: 40, bdb: 20, dobry: 0, zadowalajacy: 0, uszkodzony: 0 };
     const LOOKS_LABEL = {
       nowy: 'Jak nowy',
@@ -359,6 +465,8 @@
     const mailSubject = document.getElementById('mailSubject');
 
     const modelEl = document.getElementById('model');
+    const colorEl = document.getElementById('color');
+    const storageEl = document.getElementById('storage');
     const looksEl = document.getElementById('looks');
     const paczkomatWrap = document.getElementById('paczkomatWrap');
     const paczkomatCodeEl = document.getElementById('paczkomatCode');
@@ -397,27 +505,40 @@
       return document.querySelector('input[name="shippingMethod"]:checked')?.value || 'Paczkomat InPost';
     }
 
+    function getRadioValue(name, fallback = 'Nie') {
+      return document.querySelector(`input[name="${name}"]:checked`)?.value || fallback;
+    }
+
     function update() {
       const shippingMethod = getShippingMethod();
       const isPaczkomat = shippingMethod === 'Paczkomat InPost';
       paczkomatWrap.classList.toggle('hidden', !isPaczkomat);
 
       const modelLabel = modelEl.value;
+      const colorLabel = colorEl.value;
+      const storageLabel = storageEl.value;
       const looksKey = looksEl.value;
       const looksLabel = LOOKS_LABEL[looksKey] || 'Dobry';
 
+      const camerasOk = getRadioValue('camerasOk', 'Tak');
+      const faceIdOk = getRadioValue('faceIdOk', 'Tak');
+      const waterDamage = getRadioValue('waterDamage', 'Nie');
+      const isDirty = getRadioValue('isDirty', 'Nie');
+      const fullyWorking = getRadioValue('fullyWorking', 'Tak');
+
       const basePrice = Number(MODEL_BASE_PRICES[modelLabel] ?? 0);
+      const storageAdd = Number(STORAGE_ADD[storageLabel] ?? 0);
       const looksAdd = Number(LOOKS_ADD[looksKey] ?? 0);
-      const finalPrice = Math.max(0, basePrice + looksAdd);
+      const finalPrice = Math.max(0, basePrice + storageAdd + looksAdd);
       priceOut.textContent = `około ${finalPrice} zł`;
 
-      const contactMethod = document.querySelector('input[name="contactMethod"]:checked')?.value || 'Telefon';
+      const contactMethod = getRadioValue('contactMethod', 'Telefon');
       const photosText = photoNames.length ? photoNames.join(', ') : 'brak';
       const fullName = `${firstNameEl.value.trim()} ${lastNameEl.value.trim()}`.trim() || 'brak';
 
       const shippingLines = isPaczkomat
         ? [
-            `Wysyłka: Paczkomat InPost`,
+            'Wysyłka: Paczkomat InPost',
             `Paczkomat: ${paczkomatCodeEl.value.trim() || 'brak'}`,
             `Lokalizacja Paczkomatu: ${paczkomatCityEl.value.trim() || 'brak'}`
           ]
@@ -425,7 +546,14 @@
 
       const summary =
 `Model: ${modelLabel}
+Kolor: ${colorLabel}
+Pamięć: ${storageLabel}
 Wygląd: ${looksLabel}
+Aparaty działają: ${camerasOk}
+Face ID działa: ${faceIdOk}
+Po zalaniu: ${waterDamage}
+Zabrudzony: ${isDirty}
+W 100% sprawny: ${fullyWorking}
 Orientacyjna wycena: około ${finalPrice} zł
 ${shippingLines.join('\n')}
 Imię i nazwisko: ${fullName}
@@ -439,7 +567,7 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
       summaryOut.textContent = summary;
       hiddenSummary.value = summary;
       hiddenPhotos.value = photosText;
-      mailSubject.value = `Sprzedaj iPhone: ${modelLabel} (${shippingMethod})`;
+      mailSubject.value = `Sprzedaj iPhone: ${modelLabel} ${storageLabel} (${shippingMethod})`;
     }
 
     function validateForm() {
@@ -545,7 +673,7 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
       photosPreview.innerHTML = '';
       photoNames = [];
 
-      const files = Array.from(photosEl.files || []);
+      const files = Array.from(photosEl.files || []).slice(0, 6);
       files.forEach(file => {
         photoNames.push(file.name);
         const url = URL.createObjectURL(file);
@@ -556,6 +684,7 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
         const img = document.createElement('img');
         img.src = url;
         img.alt = file.name;
+        img.loading = 'lazy';
         const label = document.createElement('span');
         label.textContent = file.name;
         card.appendChild(img);
@@ -583,14 +712,16 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
     });
 
     [
-      modelEl, looksEl, paczkomatCodeEl, paczkomatCityEl,
+      modelEl, colorEl, storageEl, looksEl, paczkomatCodeEl, paczkomatCityEl,
       firstNameEl, lastNameEl, phoneEl, emailEl, addressEl, notesEl
     ].forEach(el => {
       el.addEventListener('input', update);
       el.addEventListener('change', update);
     });
 
-    document.querySelectorAll('input[name="shippingMethod"], input[name="contactMethod"]').forEach(r => {
+    document.querySelectorAll(
+      'input[name="shippingMethod"], input[name="contactMethod"], input[name="camerasOk"], input[name="faceIdOk"], input[name="waterDamage"], input[name="isDirty"], input[name="fullyWorking"]'
+    ).forEach(r => {
       r.addEventListener('change', update);
     });
 
