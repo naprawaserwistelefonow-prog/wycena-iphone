@@ -6,78 +6,163 @@
   <title>Wycena iPhone — Skup</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #0f172a;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
-      --border: #334155;
-      --input-bg: #0f172a;
+      --border: #243247;
       --success: #10b981;
       --danger: #f87171;
+      --warning: #f59e0b;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
-    .container {
-      max-width: 740px; margin: 0 auto; background: var(--card);
-      border: 1px solid var(--border); border-radius: 16px; padding: 26px 22px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      padding: 28px 16px;
+      line-height: 1.5;
     }
-    .top { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
-    h1 { margin: 0; font-size: 23px; }
-    .subtitle { margin: 6px 0 20px; color: var(--muted); font-size: 14px; }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .badge {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
     .full { grid-column: 1 / -1; }
     label.field { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
-    select, input[type="text"], input[type="number"], input[type="email"], input[type="tel"], textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 14px;
+    select, input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s ease;
     }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .shipping-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .shipping-grid { grid-template-columns: 1fr; } }
+    .choice-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      cursor: pointer;
+    }
+    .choice-card strong { display: block; font-size: 14px; }
+    .choice-card span { display: block; font-size: 12px; color: var(--muted); }
     .contact-choice { display: flex; gap: 12px; flex-wrap: wrap; }
     .radio-pill {
       display: flex; align-items: center; gap: 8px; padding: 10px 14px;
-      border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); cursor: pointer;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); cursor: pointer;
     }
     .photos-preview { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
     .photo-thumb {
       width: 84px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
-      background: var(--input-bg); font-size: 11px; color: var(--muted); text-align: center;
+      background: var(--card-2); font-size: 11px; color: var(--muted); text-align: center;
     }
     .photo-thumb img { width: 84px; height: 84px; object-fit: cover; display: block; }
     .photo-thumb span { display: block; padding: 3px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .result-box {
-      margin-top: 20px; padding: 16px; border-radius: 12px;
-      background: var(--input-bg); border: 1px solid var(--border);
+      margin-top: 18px; padding: 16px 18px; border-radius: 12px;
+      background: var(--card-2); border: 1px solid var(--border);
     }
     .price { font-size: 32px; font-weight: 800; color: #60a5fa; margin: 4px 0 6px; }
-    .warn { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .warn { font-size: 13px; color: var(--muted); margin: 0; }
     pre {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 8px; padding: 12px; font-size: 13px; white-space: pre-wrap; margin: 12px 0 0;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 13px; font-size: 13px; white-space: pre-wrap; margin: 10px 0 0;
     }
-    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     button {
-      cursor: pointer; border: 0; border-radius: 10px; padding: 11px 16px;
+      cursor: pointer; border: 0; border-radius: 10px; padding: 12px 18px;
       font-weight: 600; font-size: 14px; background: var(--accent); color: #fff;
     }
     button:hover { background: var(--accent-hover); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
     button.sec { background: #334155; }
     button.ok { background: var(--success); }
-    .status-msg { margin-top: 12px; font-size: 14px; font-weight: 600; }
+    .status-msg { margin-top: 14px; font-size: 14px; font-weight: 600; }
     .status-msg.ok { color: var(--success); }
     .status-msg.err { color: var(--danger); }
     .hidden { display: none; }
+
+    /* Modal potwierdzenia danych */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal {
+      width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    }
+    .modal h2 { margin: 0 0 8px; font-size: 20px; }
+    .check-row {
+      display: flex; gap: 10px; align-items: flex-start; margin-top: 14px;
+      font-size: 13px; color: #e2e8f0; cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="top">
-      <h1>Wycena iPhone’a</h1>
+      <div>
+        <h1>Wycena iPhone’a</h1>
+        <p class="subtitle">Wybierz model, wygląd oraz sposób wysyłki, aby złożyć zgłoszenie.</p>
+      </div>
+      <span class="badge">Skup online</span>
     </div>
-    <p class="subtitle">Wypełnij formularz, aby poznać orientacyjną wycenę i dokonać zgłoszenia.</p>
 
     <form id="quoteForm">
       <input type="hidden" name="_subject" id="mailSubject" value="Nowe zgłoszenie: Sprzedaj iPhone" />
@@ -87,21 +172,12 @@
       <input type="hidden" name="Nazwy wybranych zdjęć" id="hiddenPhotos" />
 
       <div class="grid">
-        <div>
-          <label class="field" for="model">Model</label>
+        <div class="full">
+          <label class="field" for="model">Model iPhone</label>
           <select id="model" name="Model"></select>
         </div>
 
-        <div>
-          <label class="field" for="variant">Wersja</label>
-          <select id="variant" name="Wersja">
-            <option value="base" selected>Podstawowy</option>
-            <option value="pro">Pro</option>
-            <option value="promax">Pro Max</option>
-          </select>
-        </div>
-
-        <div>
+        <div class="full">
           <label class="field" for="looks">Jak wygląda telefon?</label>
           <select id="looks" name="Wygląd">
             <option value="nowy">Jak nowy</option>
@@ -111,29 +187,75 @@
             <option value="uszkodzony">Uszkodzony</option>
           </select>
         </div>
-
-        <div id="customModelWrap" class="full hidden">
-          <div class="grid">
-            <div>
-              <label class="field" for="customModelName">Wpisz swój model</label>
-              <input id="customModelName" type="text" placeholder="np. iPhone 13 mini" />
-            </div>
-            <div>
-              <label class="field" for="customModelBase">Baza dla własnego modelu (zł)</label>
-              <input id="customModelBase" type="number" min="0" step="5" value="250" />
-            </div>
-          </div>
-        </div>
       </div>
 
       <div class="result-box">
         <div style="font-size:13px;color:var(--muted)">Orientacyjna wycena:</div>
         <div class="price" id="priceOut">około 0 zł</div>
-        <div class="warn">Uwaga: to tylko orientacyjna wycena. Ostateczna kwota zostanie potwierdzona po weryfikacji urządzenia na miejscu.</div>
+        <p class="warn">Ostateczna kwota może ulec zmianie po oględzinach urządzenia na miejscu.</p>
       </div>
 
-      <div style="font-size: 14px; font-weight: 600; margin: 18px 0 10px; color: #e2e8f0;">Twoje dane kontaktowe:</div>
+      <div class="section-title">Sposób wysyłki</div>
+      <div class="shipping-grid">
+        <label class="choice-card">
+          <input type="radio" name="shippingMethod" value="Paczkomat InPost" checked />
+          <div>
+            <strong>Paczkomat InPost</strong>
+            <span>Kod lub adres punktu</span>
+          </div>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="shippingMethod" value="InPost" />
+          <div>
+            <strong>InPost</strong>
+            <span>Kurier / nadanie InPost</span>
+          </div>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="shippingMethod" value="Poczta Polska" />
+          <div>
+            <strong>Poczta Polska</strong>
+            <span>Bez Paczkomatu</span>
+          </div>
+        </label>
+      </div>
+
+      <div id="paczkomatWrap" class="result-box" style="margin-top:12px;">
+        <div class="grid">
+          <div>
+            <label class="field" for="paczkomatCode">Numer / kod Paczkomatu *</label>
+            <input id="paczkomatCode" type="text" placeholder="np. KRA01A lub WAW123M" />
+          </div>
+          <div>
+            <label class="field" for="paczkomatCity">Miasto / lokalizacja Paczkomatu</label>
+            <input id="paczkomatCity" type="text" placeholder="np. Kraków, ul. Przykładowa 10" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Twoje dane kontaktowe i adresowe</div>
       <div class="grid">
+        <div>
+          <label class="field" for="firstName">Imię *</label>
+          <input id="firstName" type="text" placeholder="np. Jan" />
+        </div>
+        <div>
+          <label class="field" for="lastName">Nazwisko *</label>
+          <input id="lastName" type="text" placeholder="np. Kowalski" />
+        </div>
+        <div>
+          <label class="field" for="phone">Numer telefonu *</label>
+          <input id="phone" name="Telefon" type="tel" placeholder="np. 600 123 456" />
+        </div>
+        <div>
+          <label class="field" for="email">Adres e-mail *</label>
+          <input id="email" name="E-mail klienta" type="email" placeholder="np. jan@przyklad.pl" />
+        </div>
+        <div class="full">
+          <label class="field" for="address">Adres zamieszkania / wysyłki *</label>
+          <input id="address" type="text" placeholder="np. ul. Długa 12/4, 34-400 Nowy Targ" />
+        </div>
+
         <div class="full">
           <label class="field">Jak mamy się odezwać?</label>
           <div class="contact-choice">
@@ -146,16 +268,6 @@
               <span>Adres e-mail</span>
             </label>
           </div>
-        </div>
-
-        <div>
-          <label class="field" for="phone">Numer telefonu</label>
-          <input id="phone" name="Telefon" type="tel" placeholder="np. 600 123 456" />
-        </div>
-
-        <div>
-          <label class="field" for="email">Adres e-mail</label>
-          <input id="email" name="E-mail klienta" type="email" placeholder="np. jan@przyklad.pl" />
         </div>
 
         <div class="full">
@@ -184,35 +296,60 @@
     </form>
   </div>
 
+  <!-- Modal potwierdzenia danych przed wysłaniem -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Potwierdź dane przed wysłaniem</h2>
+      <p class="warn">Sprawdź poprawność swoich danych oraz wybranego sposobu wysyłki.</p>
+      <pre id="modalSummary"></pre>
+      <label class="check-row">
+        <input type="checkbox" id="confirmCheck" />
+        <span>Potwierdzam, że podane imię, nazwisko, kontakt, adres oraz dane wysyłki są prawidłowe.</span>
+      </label>
+      <div class="btns">
+        <button type="button" class="ok" id="confirmSendBtn">Wyślij zgłoszenie</button>
+        <button type="button" class="sec" id="cancelModalBtn">Wróć i popraw</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const TARGET_EMAIL = 'slowikkrystian28@gmail.com';
     const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_EMAIL)}`;
 
-    const DEFAULT_MODELS = {
+    // Ceny bazowe i modyfikatory wyłącznie w tle (nie są wyświetlane klientowi)
+    const MODEL_BASE_PRICES = {
       'iPhone 11': 200,
+      'iPhone 11 Pro': 260,
+      'iPhone 11 Pro Max': 330,
       'iPhone 12': 250,
+      'iPhone 12 Pro': 320,
+      'iPhone 12 Pro Max': 410,
       'iPhone 13': 325,
+      'iPhone 13 Pro': 420,
+      'iPhone 13 Pro Max': 540,
       'iPhone 14': 450,
+      'iPhone 14 Pro': 580,
+      'iPhone 14 Pro Max': 720,
       'iPhone 15': 550,
-      'iPhone 16': 800
+      'iPhone 15 Pro': 720,
+      'iPhone 15 Pro Max': 890,
+      'iPhone 16': 800,
+      'iPhone 16 Pro': 980,
+      'iPhone 16 Pro Max': 1150
     };
-    const STORAGE_KEY = 'iphone_custom_prices_v4';
 
-    const VARIANT_ADD = { base: 0, pro: 50, promax: 150 };
     const LOOKS_ADD = { nowy: 40, bdb: 20, dobry: 0, zadowalajacy: 0, uszkodzony: 0 };
-    const VARIANT_LABEL = { base: 'Podstawowy', pro: 'Pro', promax: 'Pro Max' };
+    const LOOKS_LABEL = {
+      nowy: 'Jak nowy',
+      bdb: 'Bardzo dobry',
+      dobry: 'Dobry',
+      zadowalajacy: 'Zadowalający',
+      uszkodzony: 'Uszkodzony'
+    };
 
-    function loadPrices() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...DEFAULT_MODELS, ...JSON.parse(raw) } : { ...DEFAULT_MODELS };
-      } catch {
-        return { ...DEFAULT_MODELS };
-      }
-    }
-
-    let prices = loadPrices();
     let photoNames = [];
+    let photoObjectUrls = [];
 
     const quoteForm = document.getElementById('quoteForm');
     const sellBtn = document.getElementById('sellBtn');
@@ -222,95 +359,153 @@
     const mailSubject = document.getElementById('mailSubject');
 
     const modelEl = document.getElementById('model');
-    const variantEl = document.getElementById('variant');
     const looksEl = document.getElementById('looks');
-    const customModelWrap = document.getElementById('customModelWrap');
-    const customModelNameEl = document.getElementById('customModelName');
-    const customModelBaseEl = document.getElementById('customModelBase');
+    const paczkomatWrap = document.getElementById('paczkomatWrap');
+    const paczkomatCodeEl = document.getElementById('paczkomatCode');
+    const paczkomatCityEl = document.getElementById('paczkomatCity');
 
+    const firstNameEl = document.getElementById('firstName');
+    const lastNameEl = document.getElementById('lastName');
     const phoneEl = document.getElementById('phone');
     const emailEl = document.getElementById('email');
+    const addressEl = document.getElementById('address');
+
     const photosEl = document.getElementById('photos');
     const photosPreview = document.getElementById('photosPreview');
     const notesEl = document.getElementById('notes');
-
     const priceOut = document.getElementById('priceOut');
     const summaryOut = document.getElementById('summaryOut');
 
-    function rebuildModelSelect(selectedName) {
+    const confirmModal = document.getElementById('confirmModal');
+    const modalSummary = document.getElementById('modalSummary');
+    const confirmCheck = document.getElementById('confirmCheck');
+    const confirmSendBtn = document.getElementById('confirmSendBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+
+    function populateModels() {
       modelEl.innerHTML = '';
-      Object.keys(prices).forEach(name => {
+      Object.keys(MODEL_BASE_PRICES).forEach(name => {
         const opt = document.createElement('option');
         opt.value = name;
         opt.textContent = name;
-        if (name === selectedName) opt.selected = true;
         modelEl.appendChild(opt);
       });
-      const customOpt = document.createElement('option');
-      customOpt.value = '__custom__';
-      customOpt.textContent = 'Wpisz swój model...';
-      if (selectedName === '__custom__') customOpt.selected = true;
-      modelEl.appendChild(customOpt);
+      modelEl.value = 'iPhone 13';
+    }
+
+    function getShippingMethod() {
+      return document.querySelector('input[name="shippingMethod"]:checked')?.value || 'Paczkomat InPost';
     }
 
     function update() {
-      const isCustom = modelEl.value === '__custom__';
-      customModelWrap.classList.toggle('hidden', !isCustom);
+      const shippingMethod = getShippingMethod();
+      const isPaczkomat = shippingMethod === 'Paczkomat InPost';
+      paczkomatWrap.classList.toggle('hidden', !isPaczkomat);
 
-      const modelLabel = isCustom
-        ? (customModelNameEl.value.trim() || 'Własny model')
-        : modelEl.value;
+      const modelLabel = modelEl.value;
+      const looksKey = looksEl.value;
+      const looksLabel = LOOKS_LABEL[looksKey] || 'Dobry';
 
-      const base = isCustom
-        ? Math.max(0, Number(customModelBaseEl.value) || 0)
-        : Number(prices[modelEl.value] ?? 0);
-
-      const variant = variantEl.value;
-      const variantAdd = VARIANT_ADD[variant] ?? 0;
-
-      const looksAdd = LOOKS_ADD[looksEl.value] ?? 0;
-      const looksLabel = looksEl.selectedOptions[0].textContent;
-
-      const finalPrice = base + variantAdd + looksAdd;
-
+      const basePrice = Number(MODEL_BASE_PRICES[modelLabel] ?? 0);
+      const looksAdd = Number(LOOKS_ADD[looksKey] ?? 0);
+      const finalPrice = Math.max(0, basePrice + looksAdd);
       priceOut.textContent = `około ${finalPrice} zł`;
 
-      const method = document.querySelector('input[name="contactMethod"]:checked')?.value || 'Telefon';
+      const contactMethod = document.querySelector('input[name="contactMethod"]:checked')?.value || 'Telefon';
       const photosText = photoNames.length ? photoNames.join(', ') : 'brak';
+      const fullName = `${firstNameEl.value.trim()} ${lastNameEl.value.trim()}`.trim() || 'brak';
+
+      const shippingLines = isPaczkomat
+        ? [
+            `Wysyłka: Paczkomat InPost`,
+            `Paczkomat: ${paczkomatCodeEl.value.trim() || 'brak'}`,
+            `Lokalizacja Paczkomatu: ${paczkomatCityEl.value.trim() || 'brak'}`
+          ]
+        : [`Wysyłka: ${shippingMethod}`];
 
       const summary =
-`Model: ${modelLabel} (${VARIANT_LABEL[variant]})
+`Model: ${modelLabel}
 Wygląd: ${looksLabel}
-Wycena orientacyjna: około ${finalPrice} zł
-Preferowany kontakt: ${method}
+Orientacyjna wycena: około ${finalPrice} zł
+${shippingLines.join('\n')}
+Imię i nazwisko: ${fullName}
 Telefon: ${phoneEl.value.trim() || 'brak'}
 E-mail: ${emailEl.value.trim() || 'brak'}
+Adres zamieszkania: ${addressEl.value.trim() || 'brak'}
+Preferowany kontakt: ${contactMethod}
 Zdjęcia: ${photosText}
 Uwagi: ${notesEl.value.trim() || 'brak'}`;
 
       summaryOut.textContent = summary;
       hiddenSummary.value = summary;
       hiddenPhotos.value = photosText;
-      mailSubject.value = `Sprzedaj iPhone: ${modelLabel}`;
+      mailSubject.value = `Sprzedaj iPhone: ${modelLabel} (${shippingMethod})`;
     }
 
-    quoteForm.addEventListener('submit', async (e) => {
+    function validateForm() {
+      const shippingMethod = getShippingMethod();
+      const isPaczkomat = shippingMethod === 'Paczkomat InPost';
+
+      if (!firstNameEl.value.trim() || !lastNameEl.value.trim()) {
+        return 'Wpisz imię i nazwisko.';
+      }
+      if (!phoneEl.value.trim() && !emailEl.value.trim()) {
+        return 'Wpisz numer telefonu lub adres e-mail.';
+      }
+      if (!addressEl.value.trim()) {
+        return 'Wpisz adres zamieszkania / wysyłki.';
+      }
+      if (isPaczkomat && !paczkomatCodeEl.value.trim()) {
+        return 'Dla opcji Paczkomat InPost wpisz kod lub numer Paczkomatu.';
+      }
+      return '';
+    }
+
+    function clearPhotos() {
+      photoObjectUrls.forEach(url => URL.revokeObjectURL(url));
+      photoObjectUrls = [];
+      photosEl.value = '';
+      photosPreview.innerHTML = '';
+      photoNames = [];
+      update();
+    }
+
+    quoteForm.addEventListener('submit', (e) => {
       e.preventDefault();
       update();
 
-      const phoneVal = phoneEl.value.trim();
-      const emailVal = emailEl.value.trim();
-      if (!phoneVal && !emailVal) {
+      const error = validateForm();
+      if (error) {
         statusMsg.className = 'status-msg err';
-        statusMsg.textContent = 'Wpisz numer telefonu lub adres e-mail, żebyśmy mogli się odezwać.';
+        statusMsg.textContent = error;
         return;
       }
 
+      statusMsg.textContent = '';
+      modalSummary.textContent = summaryOut.textContent;
+      confirmCheck.checked = false;
+      confirmModal.classList.remove('hidden');
+    });
+
+    cancelModalBtn.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+    });
+
+    confirmSendBtn.addEventListener('click', async () => {
+      if (!confirmCheck.checked) {
+        alert('Zaznacz potwierdzenie poprawności danych przed wysłaniem.');
+        return;
+      }
+
+      confirmModal.classList.add('hidden');
       sellBtn.disabled = true;
       const prevText = sellBtn.textContent;
       sellBtn.textContent = 'Wysyłanie...';
-      statusMsg.className = 'status-msg';
-      statusMsg.textContent = '';
+      statusMsg.className = 'status-msg ok';
+      statusMsg.textContent = 'Wiadomość wysłana, proszę czekać na odpowiedź.';
+
+      const phoneVal = phoneEl.value.trim();
+      const emailVal = emailEl.value.trim();
 
       const payload = {
         _subject: mailSubject.value,
@@ -334,7 +529,7 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
           throw new Error(data.message || 'Błąd wysyłki');
         }
         statusMsg.className = 'status-msg ok';
-        statusMsg.textContent = `Wysłano! Zgłoszenie trafiło na ${TARGET_EMAIL}.`;
+        statusMsg.textContent = 'Wiadomość wysłana, proszę czekać na odpowiedź.';
       } catch {
         statusMsg.className = 'status-msg err';
         statusMsg.textContent = `Nie udało się wysłać automatycznie. Użyj „Kopiuj podsumowanie” i wyślij je na ${TARGET_EMAIL}.`;
@@ -345,15 +540,21 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
     });
 
     photosEl.addEventListener('change', () => {
+      photoObjectUrls.forEach(url => URL.revokeObjectURL(url));
+      photoObjectUrls = [];
       photosPreview.innerHTML = '';
       photoNames = [];
+
       const files = Array.from(photosEl.files || []);
       files.forEach(file => {
         photoNames.push(file.name);
+        const url = URL.createObjectURL(file);
+        photoObjectUrls.push(url);
+
         const card = document.createElement('div');
         card.className = 'photo-thumb';
         const img = document.createElement('img');
-        img.src = URL.createObjectURL(file);
+        img.src = url;
         img.alt = file.name;
         const label = document.createElement('span');
         label.textContent = file.name;
@@ -364,12 +565,7 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
       update();
     });
 
-    document.getElementById('clearPhotosBtn').addEventListener('click', () => {
-      photosEl.value = '';
-      photosPreview.innerHTML = '';
-      photoNames = [];
-      update();
-    });
+    document.getElementById('clearPhotosBtn').addEventListener('click', clearPhotos);
 
     document.getElementById('copyBtn').addEventListener('click', async () => {
       try {
@@ -377,21 +573,28 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
         const btn = document.getElementById('copyBtn');
         btn.textContent = 'Skopiowano!';
         btn.classList.add('ok');
-        setTimeout(() => { btn.textContent = 'Kopiuj podsumowanie'; btn.classList.remove('ok'); }, 1500);
+        setTimeout(() => {
+          btn.textContent = 'Kopiuj podsumowanie';
+          btn.classList.remove('ok');
+        }, 1500);
       } catch {
         alert('Nie udało się skopiować automatycznie.');
       }
     });
 
     [
-      modelEl, variantEl, looksEl, customModelNameEl, customModelBaseEl,
-      phoneEl, emailEl, notesEl
+      modelEl, looksEl, paczkomatCodeEl, paczkomatCityEl,
+      firstNameEl, lastNameEl, phoneEl, emailEl, addressEl, notesEl
     ].forEach(el => {
       el.addEventListener('input', update);
       el.addEventListener('change', update);
     });
 
-    rebuildModelSelect('iPhone 13');
+    document.querySelectorAll('input[name="shippingMethod"], input[name="contactMethod"]').forEach(r => {
+      r.addEventListener('change', update);
+    });
+
+    populateModels();
     update();
   </script>
 </body>
