@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wycena iPhone — Skup i Kontakt</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    h2 { margin: 24px 0 10px; font-size: 18px; border-top: 1px solid var(--border); padding-top: 20px; }
+    p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 14px; }
+    select, input, textarea, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    button {
+      margin-top: 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary {
+      background: #eef2f7;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: #e2e8f0; }
+    .result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+    }
+    .price { font-size: 28px; font-weight: 800; color: var(--accent); margin: 4px 0; }
+    .note { font-size: 13px; color: var(--muted); }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f9fafb;
+      aspect-ratio: 1 / 1;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb button {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: auto;
+      margin: 0;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.85);
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .actions { grid-template-columns: 1fr; } }
+    .status { margin-top: 10px; font-size: 13px; color: var(--accent-dark); font-weight: 600; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Wycena iPhone’a</h1>
+    <p>Kalkulator orientacyjnej ceny skupu, podgląd zdjęć urządzenia i kontakt.</p>
+
+    <label for="model">Model</label>
+    <select id="model">
+      <option value="1200" data-name="iPhone 12">iPhone 12</option>
+      <option value="1600" data-name="iPhone 13">iPhone 13</option>
+      <option value="2200" data-name="iPhone 14">iPhone 14</option>
+      <option value="2900" data-name="iPhone 15" selected>iPhone 15</option>
+      <option value="3700" data-name="iPhone 16">iPhone 16</option>
+    </select>
+
+    <div class="grid-2">
+      <div>
+        <label for="storage">Pojemność</label>
+        <select id="storage">
+          <option value="0.95" data-name="64/128 GB">64 / 128 GB</option>
+          <option value="1.08" data-name="256 GB" selected>256 GB</option>
+          <option value="1.22" data-name="512 GB+">512 GB+</option>
+        </select>
+      </div>
+      <div>
+        <label for="condition">Stan urządzenia</label>
+        <select id="condition">
+          <option value="1.0" data-name="Idealny" selected>Idealny (jak nowy)</option>
+          <option value="0.85" data-name="Dobry">Dobry (drobne ryski)</option>
+          <option value="0.65" data-name="Średni">Średni (ślady / bateria)</option>
+          <option value="0.4" data-name="Uszkodzony">Uszkodzony (ekran / usterki)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div>Szacowana kwota skupu:</div>
+      <div class="price" id="price">2 950 – 3 300 zł</div>
+      <div class="note">Ostateczna cena zależy od kondycji baterii, Face ID, oryginalności części i oględzin.</div>
+    </div>
+
+    <h2>Dodaj zdjęcia telefonu</h2>
+    <label for="photos">Wybierz zdjęcia (max 6 plików)</label>
+    <input id="photos" type="file" accept="image/*" multiple />
+    <div class="thumbs" id="thumbs"></div>
+
+    <h2>Kontakt i zgłoszenie</h2>
+    <div class="grid-2">
+      <div>
+        <label for="phone">Numer telefonu</label>
+        <input id="phone" type="tel" placeholder="np. 600 000 000" />
+      </div>
+      <div>
+        <label for="email">Twój e-mail</label>
+        <input id="email" type="email" placeholder="np. klient@example.com" />
+      </div>
+    </div>
+
+    <label for="notes">Uwagi (np. kondycja baterii, blokady, akcesoria)</label>
+    <textarea id="notes" placeholder="Np. bateria 89%, pudełko w zestawie, brak rys..."></textarea>
+
+    <div class="actions">
+      <button type="button" id="copyBtn">Kopiuj podsumowanie wyceny</button>
+      <button type="button" class="secondary" id="mailBtn">Wyślij e-mailem</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const SKUP_EMAIL = "kontakt@twoj-serwis.pl"; // Podmień na swój adres e-mail
+
+    const modelEl = document.getElementById("model");
+    const storageEl = document.getElementById("storage");
+    const conditionEl = document.getElementById("condition");
+    const priceEl = document.getElementById("price");
+    const photosEl = document.getElementById("photos");
+    const thumbsEl = document.getElementById("thumbs");
+    const phoneEl = document.getElementById("phone");
+    const emailEl = document.getElementById("email");
+    const notesEl = document.getElementById("notes");
+    const statusEl = document.getElementById("status");
+
+    let selectedFiles = [];
+    let currentRangeText = "";
+
+    function calcPrice() {
+      const base = Number(modelEl.value);
+      const storage = Number(storageEl.value);
+      const condition = Number(conditionEl.value);
+      const raw = base * storage * condition;
+      const low = Math.round((raw * 0.92) / 50) * 50;
+      const high = Math.round((raw * 1.05) / 50) * 50;
+      currentRangeText = `${low.toLocaleString("pl-PL")} – ${high.toLocaleString("pl-PL")} zł`;
+      priceEl.textContent = currentRangeText;
+    }
+
+    function renderThumbs() {
+      thumbsEl.innerHTML = "";
+      selectedFiles.forEach((file, idx) => {
+        const url = URL.createObjectURL(file);
+        const wrap = document.createElement("div");
+        wrap.className = "thumb";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = file.name;
+        img.onload = () => URL.revokeObjectURL(url);
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "×";
+        del.title = "Usuń zdjęcie";
+        del.addEventListener("click", () => {
+          selectedFiles.splice(idx, 1);
+          renderThumbs();
+        });
+
+        wrap.appendChild(img);
+        wrap.appendChild(del);
+        thumbsEl.appendChild(wrap);
+      });
+    }
+
+    photosEl.addEventListener("change", () => {
+      const incoming = Array.from(photosEl.files || []).filter((f) => f.type.startsWith("image/"));
+      selectedFiles = selectedFiles.concat(incoming).slice(0, 6);
+      renderThumbs();
+      photosEl.value = "";
+    });
+
+    function buildSummary() {
+      const modelName = modelEl.selectedOptions[0].dataset.name;
+      const storageName = storageEl.selectedOptions[0].dataset.name;
+      const condName = conditionEl.selectedOptions[0].dataset.name;
+      const photoNames = selectedFiles.length
+        ? selectedFiles.map((f) => f.name).join(", ")
+        : "brak (dołącz ręcznie w wiadomości)";
+
+      return [
+        "Zgłoszenie wyceny iPhone:",
+        `Model: ${modelName}`,
+        `Pojemność: ${storageName}`,
+        `Stan: ${condName}`,
+        `Szacowana wycena: ${currentRangeText}`,
+        `Zdjęcia (${selectedFiles.length}): ${photoNames}`,
+        `Telefon: ${phoneEl.value.trim() || "nie podano"}`,
+        `E-mail: ${emailEl.value.trim() || "nie podano"}`,
+        `Uwagi: ${notesEl.value.trim() || "brak"}`
+      ].join("\n");
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = buildSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = "Skopiowano podsumowanie do schowka.";
+      } catch {
+        statusEl.textContent = "Nie udało się skopiować automatycznie — zaznacz tekst ręcznie.";
+      }
+    });
+
+    document.getElementById("mailBtn").addEventListener("click", () => {
+      const modelName = modelEl.selectedOptions[0].dataset.name;
+      const subject = encodeURIComponent(`Wycena ${modelName}`);
+      const body = encodeURIComponent(buildSummary());
+      window.location.href = `mailto:${encodeURIComponent(SKUP_EMAIL)}?subject=${subject}&body=${body}`;
+      statusEl.textContent = "Otwarto program pocztowy (zdjęcia dodaj jako załączniki).";
+    });
+
+    [modelEl, storageEl, conditionEl].forEach((el) => el.addEventListener("change", calcPrice));
+    calcPrice();
+  </script>
+</body>
+</html>
