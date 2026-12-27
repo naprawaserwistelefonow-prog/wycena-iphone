@@ -246,7 +246,7 @@
         </div>
       </div>
 
-      <div class="section-title">Stan techniczny (Tak / Nie)</div>
+      <div class="section-title">Stan techniczny i bateria (Tak / Nie)</div>
       <div class="checks-list">
         <div class="question-box">
           <span class="question-label">Czy aparaty działają?</span>
@@ -277,6 +277,22 @@
           <div class="yn-group">
             <label class="yn-pill"><input type="radio" name="isDirty" value="Tak" /><span>Tak</span></label>
             <label class="yn-pill"><input type="radio" name="isDirty" value="Nie" checked /><span>Nie</span></label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <span class="question-label">Czy bateria to oryginał?</span>
+          <div class="yn-group">
+            <label class="yn-pill"><input type="radio" name="batteryOriginal" value="Tak" checked /><span>Tak</span></label>
+            <label class="yn-pill"><input type="radio" name="batteryOriginal" value="Nie" /><span>Nie</span></label>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <span class="question-label">Czy bateria ma powyżej 82%?</span>
+          <div class="yn-group">
+            <label class="yn-pill"><input type="radio" name="batteryAbove82" value="Tak" checked /><span>Tak</span></label>
+            <label class="yn-pill"><input type="radio" name="batteryAbove82" value="Nie" /><span>Nie</span></label>
           </div>
         </div>
 
@@ -416,7 +432,7 @@
     const TARGET_EMAIL = 'slowikkrystian28@gmail.com';
     const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_EMAIL)}`;
 
-    // Ceny bazowe i modyfikatory wyłącznie w tle (nie są wyświetlane klientowi)
+    // Ceny bazowe i potrącenia wyłącznie w tle (nie są wyświetlane klientowi)
     const MODEL_BASE_PRICES = {
       'iPhone 11': 200,
       'iPhone 11 Pro': 260,
@@ -449,13 +465,30 @@
       '512 GB': 100
     };
 
-    const LOOKS_ADD = { nowy: 40, bdb: 20, dobry: 0, zadowalajacy: 0, uszkodzony: 0 };
+    const LOOKS_DEDUCTION = {
+      nowy: 0,
+      bdb: 0,
+      dobry: 50,
+      zadowalajacy: 50,
+      uszkodzony: 100
+    };
+
     const LOOKS_LABEL = {
       nowy: 'Jak nowy',
       bdb: 'Bardzo dobry',
       dobry: 'Dobry',
       zadowalajacy: 'Zadowalający',
       uszkodzony: 'Uszkodzony'
+    };
+
+    const DEDUCTIONS = {
+      camerasNotOk: 250,
+      faceIdNotOk: 200,
+      waterDamageYes: 100,
+      dirtyYes: 50,
+      notFullyWorking: 80,
+      batteryNotOriginal: 50,
+      batteryBelow82Rate: 0.65
     };
 
     let photoNames = [];
@@ -528,12 +561,28 @@
       const faceIdOk = getRadioValue('faceIdOk', 'Tak');
       const waterDamage = getRadioValue('waterDamage', 'Nie');
       const isDirty = getRadioValue('isDirty', 'Nie');
+      const batteryOriginal = getRadioValue('batteryOriginal', 'Tak');
+      const batteryAbove82 = getRadioValue('batteryAbove82', 'Tak');
       const fullyWorking = getRadioValue('fullyWorking', 'Tak');
 
       const basePrice = Number(MODEL_BASE_PRICES[modelLabel] ?? 0);
       const storageAdd = Number(STORAGE_ADD[storageLabel] ?? 0);
-      const looksAdd = Number(LOOKS_ADD[looksKey] ?? 0);
-      const finalPrice = Math.max(0, basePrice + storageAdd + looksAdd);
+
+      let price = basePrice + storageAdd;
+      price -= Number(LOOKS_DEDUCTION[looksKey] ?? 0);
+      if (camerasOk === 'Nie') price -= DEDUCTIONS.camerasNotOk;
+      if (faceIdOk === 'Nie') price -= DEDUCTIONS.faceIdNotOk;
+      if (waterDamage === 'Tak') price -= DEDUCTIONS.waterDamageYes;
+      if (isDirty === 'Tak') price -= DEDUCTIONS.dirtyYes;
+      if (fullyWorking === 'Nie') price -= DEDUCTIONS.notFullyWorking;
+      if (batteryOriginal === 'Nie') price -= DEDUCTIONS.batteryNotOriginal;
+
+      price = Math.max(0, price);
+      if (batteryAbove82 === 'Nie') {
+        price = Math.round(price * (1 - DEDUCTIONS.batteryBelow82Rate));
+      }
+      const finalPrice = Math.max(0, price);
+
       priceOut.textContent = `około ${finalPrice} zł`;
 
       const contactMethod = getRadioValue('contactMethod', 'Telefon');
@@ -557,6 +606,8 @@ Aparaty działają: ${camerasOk}
 Face ID działa: ${faceIdOk}
 Po zalaniu: ${waterDamage}
 Zabrudzony: ${isDirty}
+Bateria oryginał: ${batteryOriginal}
+Bateria powyżej 82%: ${batteryAbove82}
 W 100% sprawny: ${fullyWorking}
 Orientacyjna wycena: około ${finalPrice} zł
 ${shippingLines.join('\n')}
@@ -724,7 +775,7 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
     });
 
     document.querySelectorAll(
-      'input[name="shippingMethod"], input[name="contactMethod"], input[name="camerasOk"], input[name="faceIdOk"], input[name="waterDamage"], input[name="isDirty"], input[name="fullyWorking"]'
+      'input[name="shippingMethod"], input[name="contactMethod"], input[name="camerasOk"], input[name="faceIdOk"], input[name="waterDamage"], input[name="isDirty"], input[name="batteryOriginal"], input[name="batteryAbove82"], input[name="fullyWorking"]'
     ).forEach(r => {
       r.addEventListener('change', update);
     });
