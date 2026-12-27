@@ -16,7 +16,6 @@
       --input-bg: #0f172a;
       --success: #10b981;
       --danger: #f87171;
-      --warn: #fbbf24;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
@@ -36,16 +35,6 @@
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 14px;
     }
-    .section-title { font-size: 14px; font-weight: 600; margin: 18px 0 10px; color: #e2e8f0; }
-    .checks { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .check-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--input-bg); border: 1px solid var(--border);
-      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 14px;
-    }
-    .check-item input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
-    .check-left { display: flex; align-items: center; gap: 10px; }
-    .minus { color: var(--danger); font-weight: 600; white-space: nowrap; }
     .contact-choice { display: flex; gap: 12px; flex-wrap: wrap; }
     .radio-pill {
       display: flex; align-items: center; gap: 8px; padding: 10px 14px;
@@ -63,8 +52,7 @@
       background: var(--input-bg); border: 1px solid var(--border);
     }
     .price { font-size: 32px; font-weight: 800; color: #60a5fa; margin: 4px 0 6px; }
-    .warn { font-size: 13px; color: var(--warn); margin-top: 6px; }
-    .note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .warn { font-size: 13px; color: var(--muted); margin-top: 6px; }
     pre {
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
       border-radius: 8px; padding: 12px; font-size: 13px; white-space: pre-wrap; margin: 12px 0 0;
@@ -81,10 +69,6 @@
     .status-msg { margin-top: 12px; font-size: 14px; font-weight: 600; }
     .status-msg.ok { color: var(--success); }
     .status-msg.err { color: var(--danger); }
-    .panel { display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
-    .panel.open { display: block; }
-    .prices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 600px) { .prices-grid { grid-template-columns: 1fr 1fr; } }
     .hidden { display: none; }
   </style>
 </head>
@@ -92,9 +76,8 @@
   <div class="container">
     <div class="top">
       <h1>Wycena iPhone’a</h1>
-      <button type="button" class="sec" id="togglePricesBtn">Edytuj moje ceny</button>
     </div>
-    <p class="subtitle">Ceny bazowe dotyczą sprawnego telefonu z oryginalnymi częściami i baterią 82% lub powyżej.</p>
+    <p class="subtitle">Wypełnij formularz, aby poznać orientacyjną wycenę i dokonać zgłoszenia.</p>
 
     <form id="quoteForm">
       <input type="hidden" name="_subject" id="mailSubject" value="Nowe zgłoszenie: Sprzedaj iPhone" />
@@ -112,30 +95,20 @@
         <div>
           <label class="field" for="variant">Wersja</label>
           <select id="variant" name="Wersja">
-            <option value="base" selected>Podstawowy (0 zł)</option>
-            <option value="pro">Pro (+50 zł)</option>
-            <option value="promax">Pro Max (+115 zł)</option>
+            <option value="base" selected>Podstawowy</option>
+            <option value="pro">Pro</option>
+            <option value="promax">Pro Max</option>
           </select>
         </div>
 
         <div>
           <label class="field" for="looks">Jak wygląda telefon?</label>
           <select id="looks" name="Wygląd">
-            <option value="nowy_20|20">Jak nowy (+20 zł)</option>
-            <option value="nowy_80|80">Jak nowy (+80 zł)</option>
-            <option value="bdb|75">Bardzo dobry (+75 zł)</option>
-            <option value="dobry|60" selected>Dobry (+60 zł)</option>
-            <option value="zadowalajacy|35">Zadowalający (+35 zł)</option>
-            <option value="uszkodzony|20">Uszkodzony (+20 zł)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="field" for="lockStatus">Blokada operatora / iCloud</label>
-          <select id="lockStatus" name="Blokada">
-            <option value="none" selected>Brak blokady</option>
-            <option value="carrier">Zablokowany przez operatora (limit maks.)</option>
-            <option value="icloud">Zablokowany przez iCloud (limit maks.)</option>
+            <option value="nowy">Jak nowy</option>
+            <option value="bdb">Bardzo dobry</option>
+            <option value="dobry" selected>Dobry</option>
+            <option value="zadowalajacy">Zadowalający</option>
+            <option value="uszkodzony">Uszkodzony</option>
           </select>
         </div>
 
@@ -143,7 +116,7 @@
           <div class="grid">
             <div>
               <label class="field" for="customModelName">Wpisz swój model</label>
-              <input id="customModelName" type="text" placeholder="np. iPhone 13 mini / iPhone SE 3" />
+              <input id="customModelName" type="text" placeholder="np. iPhone 13 mini" />
             </div>
             <div>
               <label class="field" for="customModelBase">Baza dla własnego modelu (zł)</label>
@@ -151,64 +124,15 @@
             </div>
           </div>
         </div>
-
-        <div class="full">
-          <label class="field" for="customPrice">Twoja kwota ręczna (zł — opcjonalnie)</label>
-          <input id="customPrice" type="number" min="0" step="5" placeholder="Zostaw puste, by liczyło samo" />
-        </div>
-      </div>
-
-      <div class="section-title">Stan urządzenia (zaznacz, jeśli uszkodzone lub nieoryginalne):</div>
-      <div class="checks">
-        <label class="check-item">
-          <span class="check-left">
-            <input type="checkbox" id="chkBattery" data-name="Bateria poniżej 82% / nieoryginalna" />
-            <span>Bateria poniżej 82% / uszkodzona / nieoryginalna</span>
-          </span>
-          <span class="minus">-100 zł</span>
-        </label>
-
-        <label class="check-item">
-          <span class="check-left">
-            <input type="checkbox" id="chkFaceId" data-name="Face ID niedziałające / nieoryginalne" />
-            <span>Face ID niedziałające / uszkodzone / nieoryginalne</span>
-          </span>
-          <span class="minus">-250 zł</span>
-        </label>
-
-        <label class="check-item">
-          <span class="check-left">
-            <input type="checkbox" id="chkCamera" data-name="Aparat uszkodzony / nieoryginalny" />
-            <span>Aparat uszkodzony / nieoryginalny</span>
-          </span>
-          <span class="minus">-300 zł</span>
-        </label>
-
-        <label class="check-item">
-          <span class="check-left">
-            <input type="checkbox" id="chkScreen" data-name="Ekran rozbity / uszkodzony / nieoryginalny" />
-            <span>Ekran rozbity / uszkodzony / nieoryginalny</span>
-          </span>
-          <span class="minus" id="screenMinus">-150 zł</span>
-        </label>
-
-        <label class="check-item">
-          <span class="check-left">
-            <input type="checkbox" id="chkBack" data-name="Plecki rozbite / uszkodzone / nieoryginalne" />
-            <span>Plecki rozbite / uszkodzone / nieoryginalne</span>
-          </span>
-          <span class="minus" id="backMinus">-150 zł</span>
-        </label>
       </div>
 
       <div class="result-box">
         <div style="font-size:13px;color:var(--muted)">Orientacyjna wycena:</div>
         <div class="price" id="priceOut">około 0 zł</div>
-        <div class="note" id="calcNote"></div>
-        <div class="warn">Uwaga: to tylko orientacyjna wycena. Ostateczna kwota może się mocno różnić po oględzinach urządzenia (np. ukryte usterki, blokady, stan płyty głównej).</div>
+        <div class="warn">Uwaga: to tylko orientacyjna wycena. Ostateczna kwota zostanie potwierdzona po weryfikacji urządzenia na miejscu.</div>
       </div>
 
-      <div class="section-title">Twoje dane kontaktowe (do kontaktu po wycenie):</div>
+      <div style="font-size: 14px; font-weight: 600; margin: 18px 0 10px; color: #e2e8f0;">Twoje dane kontaktowe:</div>
       <div class="grid">
         <div class="full">
           <label class="field">Jak mamy się odezwać?</label>
@@ -235,14 +159,14 @@
         </div>
 
         <div class="full">
-          <label class="field" for="photos">Zdjęcia telefonu (opcjonalnie — podgląd lokalny, bez wysyłki pliku)</label>
+          <label class="field" for="photos">Zdjęcia telefonu (opcjonalnie)</label>
           <input id="photos" type="file" accept="image/*" multiple />
           <div class="photos-preview" id="photosPreview"></div>
         </div>
 
         <div class="full">
           <label class="field" for="notes">Uwagi / IMEI</label>
-          <textarea id="notes" name="Uwagi / IMEI" rows="2" placeholder="np. rysy na ramce, brak pudełka, IMEI"></textarea>
+          <textarea id="notes" name="Uwagi / IMEI" rows="2" placeholder="np. rysy na ramce, brak pudełka"></textarea>
         </div>
       </div>
 
@@ -255,19 +179,9 @@
         <button type="submit" class="ok" id="sellBtn">Sprzedaj iPhone</button>
         <button type="button" id="copyBtn">Kopiuj podsumowanie</button>
         <button type="button" class="sec" id="clearPhotosBtn">Wyczyść zdjęcia</button>
-        <button type="button" class="sec" id="clearCustomBtn">Wyczyść kwotę ręczną</button>
       </div>
       <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
     </form>
-
-    <div class="panel" id="pricesPanel">
-      <h2 style="margin:0 0 10px;font-size:18px">Twój cennik bazowy (zł)</h2>
-      <div class="prices-grid" id="pricesInputs"></div>
-      <div class="btns">
-        <button type="button" id="savePricesBtn">Zapisz mój cennik</button>
-        <button type="button" class="sec" id="resetPricesBtn">Przywróć domyślne</button>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -284,17 +198,9 @@
     };
     const STORAGE_KEY = 'iphone_custom_prices_v4';
 
-    const VARIANT_ADD = { base: 0, pro: 50, promax: 115 };
+    const VARIANT_ADD = { base: 0, pro: 50, promax: 150 };
+    const LOOKS_ADD = { nowy: 40, bdb: 20, dobry: 0, zadowalajacy: 0, uszkodzony: 0 };
     const VARIANT_LABEL = { base: 'Podstawowy', pro: 'Pro', promax: 'Pro Max' };
-
-    const LOCK_CAPS = {
-      'iPhone 11': 80,
-      'iPhone 12': 100,
-      'iPhone 13': 180,
-      'iPhone 14': 150,
-      'iPhone 15': 180,
-      'iPhone 16': 210
-    };
 
     function loadPrices() {
       try {
@@ -318,19 +224,9 @@
     const modelEl = document.getElementById('model');
     const variantEl = document.getElementById('variant');
     const looksEl = document.getElementById('looks');
-    const lockEl = document.getElementById('lockStatus');
     const customModelWrap = document.getElementById('customModelWrap');
     const customModelNameEl = document.getElementById('customModelName');
     const customModelBaseEl = document.getElementById('customModelBase');
-    const customEl = document.getElementById('customPrice');
-
-    const chkBattery = document.getElementById('chkBattery');
-    const chkFaceId = document.getElementById('chkFaceId');
-    const chkCamera = document.getElementById('chkCamera');
-    const chkScreen = document.getElementById('chkScreen');
-    const chkBack = document.getElementById('chkBack');
-    const screenMinusEl = document.getElementById('screenMinus');
-    const backMinusEl = document.getElementById('backMinus');
 
     const phoneEl = document.getElementById('phone');
     const emailEl = document.getElementById('email');
@@ -339,17 +235,14 @@
     const notesEl = document.getElementById('notes');
 
     const priceOut = document.getElementById('priceOut');
-    const calcNote = document.getElementById('calcNote');
     const summaryOut = document.getElementById('summaryOut');
-    const pricesPanel = document.getElementById('pricesPanel');
-    const pricesInputs = document.getElementById('pricesInputs');
 
     function rebuildModelSelect(selectedName) {
       modelEl.innerHTML = '';
-      Object.entries(prices).forEach(([name, val]) => {
+      Object.keys(prices).forEach(name => {
         const opt = document.createElement('option');
         opt.value = name;
-        opt.textContent = `${name} (baza: ${val} zł)`;
+        opt.textContent = name;
         if (name === selectedName) opt.selected = true;
         modelEl.appendChild(opt);
       });
@@ -358,33 +251,6 @@
       customOpt.textContent = 'Wpisz swój model...';
       if (selectedName === '__custom__') customOpt.selected = true;
       modelEl.appendChild(customOpt);
-    }
-
-    function rebuildPriceInputs() {
-      pricesInputs.innerHTML = '';
-      Object.entries(prices).forEach(([name, val]) => {
-        const wrap = document.createElement('div');
-        wrap.innerHTML = `<label class="field">${name}</label><input type="number" min="0" step="5" data-model="${name}" value="${val}">`;
-        pricesInputs.appendChild(wrap);
-      });
-    }
-
-    function isAboveIphone13(modelName) {
-      const match = modelName.match(/(\d+)/);
-      if (!match) return false;
-      return Number(match[1]) > 13;
-    }
-
-    function getLockCap(modelName) {
-      if (LOCK_CAPS[modelName] !== undefined) return LOCK_CAPS[modelName];
-      const match = modelName.match(/(\d+)/);
-      if (!match) return 80;
-      const num = Number(match[1]);
-      if (num <= 11) return 80;
-      if (num === 12) return 100;
-      if (num === 13) return 180;
-      if (num === 14) return 150;
-      return 150 + (num - 14) * 30;
     }
 
     function update() {
@@ -402,57 +268,12 @@
       const variant = variantEl.value;
       const variantAdd = VARIANT_ADD[variant] ?? 0;
 
-      const [, looksAddStr] = looksEl.value.split('|');
-      const looksAdd = Number(looksAddStr) || 0;
+      const looksAdd = LOOKS_ADD[looksEl.value] ?? 0;
       const looksLabel = looksEl.selectedOptions[0].textContent;
 
-      const above13 = isAboveIphone13(modelLabel);
-      const screenCost = above13 ? 250 : 150;
-      const backCost = above13 ? 250 : 150;
-      screenMinusEl.textContent = `-${screenCost} zł`;
-      backMinusEl.textContent = `-${backCost} zł`;
+      const finalPrice = base + variantAdd + looksAdd;
 
-      let deductions = 0;
-      const issues = [];
-      if (chkBattery.checked) { deductions += 100; issues.push('Bateria <82% / nieoryginalna (-100 zł)'); }
-      if (chkFaceId.checked) { deductions += 250; issues.push('Face ID uszkodzone / nieoryginalne (-250 zł)'); }
-      if (chkCamera.checked) { deductions += 300; issues.push('Aparat uszkodzony / nieoryginalny (-300 zł)'); }
-      if (chkScreen.checked) { deductions += screenCost; issues.push(`Ekran uszkodzony / nieoryginalny (-${screenCost} zł)`); }
-      if (chkBack.checked) { deductions += backCost; issues.push(`Plecki uszkodzone / nieoryginalne (-${backCost} zł)`); }
-
-      const lockStatus = lockEl.value;
-      const lockCap = getLockCap(modelLabel);
-
-      const customVal = customEl.value.trim();
-      let rawTotal = base + variantAdd + looksAdd - deductions;
-      let capApplied = false;
-
-      if (lockStatus !== 'none' && rawTotal > lockCap) {
-        rawTotal = lockCap;
-        capApplied = true;
-      }
-
-      const finalPrice = customVal !== ''
-        ? Math.max(0, Number(customVal))
-        : Math.max(0, rawTotal);
-
-      priceOut.textContent = customVal !== ''
-        ? `${finalPrice} zł (ręcznie)`
-        : `około ${finalPrice} zł`;
-
-      const lockText = lockStatus === 'none'
-        ? 'Brak blokady'
-        : lockStatus === 'carrier'
-          ? `Blokada operatora (max ${lockCap} zł)`
-          : `Blokada iCloud (max ${lockCap} zł)`;
-
-      if (customVal !== '') {
-        calcNote.textContent = 'Kwota wpisana ręcznie.';
-      } else {
-        calcNote.textContent =
-          `Baza ${base} zł + wersja ${variantAdd} zł + wygląd ${looksAdd} zł − usterki ${deductions} zł` +
-          (lockStatus !== 'none' ? ` | ${lockText}${capApplied ? ' — zastosowano limit' : ''}` : '');
-      }
+      priceOut.textContent = `około ${finalPrice} zł`;
 
       const method = document.querySelector('input[name="contactMethod"]:checked')?.value || 'Telefon';
       const photosText = photoNames.length ? photoNames.join(', ') : 'brak';
@@ -460,9 +281,7 @@
       const summary =
 `Model: ${modelLabel} (${VARIANT_LABEL[variant]})
 Wygląd: ${looksLabel}
-Blokada: ${lockText}
-Usterki: ${issues.length ? issues.join(', ') : 'Brak / oryginał (bateria ≥ 82%)'}
-Wycena orientacyjna: ${finalPrice} zł${customVal !== '' ? ' [ręcznie]' : ' [około]'}
+Wycena orientacyjna: około ${finalPrice} zł
 Preferowany kontakt: ${method}
 Telefon: ${phoneEl.value.trim() || 'brak'}
 E-mail: ${emailEl.value.trim() || 'brak'}
@@ -472,7 +291,7 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
       summaryOut.textContent = summary;
       hiddenSummary.value = summary;
       hiddenPhotos.value = photosText;
-      mailSubject.value = `Sprzedaj iPhone: ${modelLabel} (${finalPrice} zł)`;
+      mailSubject.value = `Sprzedaj iPhone: ${modelLabel}`;
     }
 
     quoteForm.addEventListener('submit', async (e) => {
@@ -552,39 +371,6 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
       update();
     });
 
-    document.getElementById('togglePricesBtn').addEventListener('click', () => {
-      rebuildPriceInputs();
-      pricesPanel.classList.toggle('open');
-    });
-
-    document.getElementById('savePricesBtn').addEventListener('click', () => {
-      const next = {};
-      pricesInputs.querySelectorAll('input[data-model]').forEach(inp => {
-        next[inp.dataset.model] = Math.max(0, Number(inp.value) || 0);
-      });
-      prices = next;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(prices));
-      rebuildModelSelect(modelEl.value);
-      update();
-      const btn = document.getElementById('savePricesBtn');
-      btn.textContent = 'Zapisano!';
-      btn.classList.add('ok');
-      setTimeout(() => { btn.textContent = 'Zapisz mój cennik'; btn.classList.remove('ok'); }, 1500);
-    });
-
-    document.getElementById('resetPricesBtn').addEventListener('click', () => {
-      prices = { ...DEFAULT_MODELS };
-      localStorage.removeItem(STORAGE_KEY);
-      rebuildPriceInputs();
-      rebuildModelSelect(modelEl.value);
-      update();
-    });
-
-    document.getElementById('clearCustomBtn').addEventListener('click', () => {
-      customEl.value = '';
-      update();
-    });
-
     document.getElementById('copyBtn').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(summaryOut.textContent);
@@ -593,21 +379,16 @@ Uwagi: ${notesEl.value.trim() || 'brak'}`;
         btn.classList.add('ok');
         setTimeout(() => { btn.textContent = 'Kopiuj podsumowanie'; btn.classList.remove('ok'); }, 1500);
       } catch {
-        alert('Nie udało się skopiować automatycznie — zaznacz podsumowanie ręcznie.');
+        alert('Nie udało się skopiować automatycznie.');
       }
     });
 
     [
-      modelEl, variantEl, looksEl, lockEl, customModelNameEl, customModelBaseEl, customEl,
-      chkBattery, chkFaceId, chkCamera, chkScreen, chkBack,
+      modelEl, variantEl, looksEl, customModelNameEl, customModelBaseEl,
       phoneEl, emailEl, notesEl
     ].forEach(el => {
       el.addEventListener('input', update);
       el.addEventListener('change', update);
-    });
-
-    document.querySelectorAll('input[name="contactMethod"]').forEach(r => {
-      r.addEventListener('change', update);
     });
 
     rebuildModelSelect('iPhone 13');
